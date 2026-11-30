@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#55245f">
+<title>Casa do Açaí e Hamburgueria</title>
+<style>
+:root{--roxo:#54245f;--lilas:#a96ca5;--amarelo:#f2ed36;--creme:#fffbe0;--verde:#32b9a9;--texto:#35223a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffbe8;color:var(--texto);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#e8e933,#f6ef45);padding:22px 16px 18px;text-align:center;border-bottom:7px solid var(--lilas)}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:142px;height:142px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8754a1,var(--roxo) 70%);color:#fffbe0;border:5px solid #fff;box-shadow:0 4px 0 #b78ab5;font-family:Georgia,serif;font-size:19px;font-weight:bold;line-height:1.05;flex-direction:column}
+.logo em{font-size:37px;font-style:italic}.logo small{font: bold 10px Arial;letter-spacing:2px;margin-top:5px}
+header h1{margin:14px 0 4px;color:var(--roxo);font-size:27px}header p{margin:0;color:#5a3b4e}
+nav{position:sticky;top:0;z-index:5;background:var(--roxo);display:flex;gap:8px;overflow:auto;padding:10px;justify-content:center}
+nav a{color:white;text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:20px;font-size:14px}nav a:hover{background:var(--lilas)}
+.hero{padding:24px 16px;text-align:center;background:var(--creme)}.hero h2{font-family:Georgia,serif;color:var(--roxo);font-size:28px;margin:0 0 8px}.hero p{margin:0}
+main{max-width:1100px;margin:auto;padding:18px 14px 110px}.section-title{font-family:Georgia,serif;color:var(--roxo);font-size:25px;border-bottom:3px dashed var(--verde);padding-bottom:8px;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{background:white;border:1px solid #ead9e8;border-radius:16px;padding:15px;box-shadow:0 4px 12px #54245f12}
+.card h3{color:var(--roxo);margin:0 0 7px;font-size:19px}.desc{font-size:13px;line-height:1.45;color:#66576a;min-height:34px}.price{font-weight:bold;color:#4b254f;font-size:19px;margin:10px 0}
+button{border:0;border-radius:24px;padding:11px 16px;background:var(--verde);color:#172f30;font-weight:bold;font-size:14px;cursor:pointer}button:hover{filter:brightness(.95)}button.secondary{background:#f0e1ef;color:var(--roxo)}button:disabled{opacity:.5}
+.card button{width:100%}.note{font-size:12px;color:#766777}
+.addons{display:flex;flex-direction:column;gap:8px;margin:12px 0}.addons label,.choice label{display:flex;align-items:center;gap:8px;font-size:14px}.addons input,.choice input{accent-color:var(--roxo);width:17px;height:17px}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0;font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #d9c4d8;border-radius:9px;font:inherit;background:white}
+.inline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cartbar{position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--roxo);color:white;padding:12px max(14px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 18px #24102b35}
+.cartbar strong{font-size:15px}.cartbar button{background:var(--amarelo);color:var(--roxo);white-space:nowrap}
+#cart{background:white;border:2px solid var(--lilas);border-radius:16px;padding:16px;margin-top:24px}
+.cart-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding:10px 0;font-size:14px}.cart-item button{padding:5px 10px;background:#f4e4f2}
+.total{font-size:20px;font-weight:bold;text-align:right;color:var(--roxo);margin:14px 0}
+.checkout{background:#fff7cb;border-radius:14px;padding:15px;margin-top:15px}.checkout h3{margin-top:0;color:var(--roxo)}
+#empty{color:#88798a;font-size:14px}
+footer{text-align:center;background:#f0e6ef;padding:24px 14px;color:#63476a;font-size:13px}
+@media(max-width:520px){header h1{font-size:23px}.cartbar{padding:10px}.cartbar strong{font-size:13px}.cartbar button{padding:10px 12px}.inline{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><small>CASA DO</small><em>Açaí</em><small>E HAMBURGUERIA</small></div>
+  <h1>Casa do Açaí e Hamburgueria</h1>
+  <p>Seu pedido favorito, feito com carinho 💜</p>
+</header>
+<nav>
+  <a href="#acai">Açaí</a><a href="#hamburguer">Hambúrguer</a><a href="#sucos">Sucos</a><a href="#porcoes">Porções</a><a href="#hotdog">Hot dog</a><a href="#bebidas">Bebidas</a><a href="#carrinho">Carrinho</a>
+</nav>
+<section class="hero"><h2>Monte seu pedido!</h2><p>Escolha seus produtos, confira o carrinho e finalize pelo WhatsApp.</p></section>
+<main>
+<section id="acai">
+<h2 class="section-title">🍇 Açaí no copo</h2>
+<div class="grid">
+<article class="card">
+<h3>Açaí médio</h3><div class="desc">Açaí no copo médio. Direito a 1 adicional.</div><div class="price">R$ 19,00</div>
+<div class="addons" id="acaiM"></div><p class="note">Adicionais extras: R$ 2,00 cada. Nutella: R$ 5,00.</p><button onclick="addAcai('Açaí médio',19,'acaiM')">Adicionar ao carrinho</button>
+</article>
+<article class="card">
+<h3>Açaí grande</h3><div class="desc">Açaí no copo grande. Direito a 1 adicional.</div><div class="price">R$ 24,00</div>
+<div class="addons" id="acaiG"></div><p class="note">Adicionais extras: R$ 2,00 cada. Nutella: R$ 5,00.</p><button onclick="addAcai('Açaí grande',24,'acaiG')">Adicionar ao carrinho</button>
+</article>
+</div>
+</section>
+<section id="hamburguer">
+<h2 class="section-title">🍔 Hambúrguer</h2>
+<div class="grid"><article class="card">
+<h3>Hambúrguer</h3><div class="desc">Pão com gergelim, queijo e hambúrguer de frango ou carne. Acompanha maionese de alho.</div><div class="price">R$ 20,00</div>
+<div class="field"><label for="tipoBurger">Escolha o hambúrguer</label><select id="tipoBurger"><option>Carne</option><option>Frango</option></select></div>
+<div class="addons" id="burgerExtras"></div><button onclick="addBurger()">Adicionar ao carrinho</button>
+</article></div>
+<p class="note">Complementos: bacon, calabresa, catupiry, cheddar, cream cheese, ovo, palmito, parmesão, picles, provolone, salame e tomate seco (+ R$ 3,00 cada); cebola caramelizada e salada (+ R$ 2,00 cada). Hambúrguer extra: R$ 14,00.</p>
+</section>
+<section id="sucos">
+<h2 class="section-title">🥤 Sucos naturais 100% polpa</h2>
+<div class="grid"><article class="card">
+<h3>Suco natural</h3><div class="desc">Escolha o sabor, o tamanho e se prefere com água ou leite.</div>
+<div class="field"><label for="saborSuco">Sabor</label><select id="saborSuco"><option>Açaí</option><option>Acerola</option><option>Abacaxi com hortelã</option><option>Acerola com laranja</option><option>Caju</option><option>Cupuaçu</option><option>Graviola</option><option>Melancia</option><option>Pêssego</option><option>Tangerina</option><option>Uva</option><option>Abacaxi</option><option>Frutas vermelhas</option><option>Limão</option><option>Limão com gengibre</option><option>Manga</option><option>Maracujá</option><option>Morango</option></select></div>
+<div class="inline"><div class="field"><label for="baseSuco">Preparado com</label><select id="baseSuco"><option value="agua">Água</option><option value="leite">Leite</option></select></div><div class="field"><label for="tamSuco">Tamanho</label><select id="tamSuco"><option value="medio">Médio</option><option value="grande">Grande</option></select></div></div>
+<div class="price" id="precoSuco">R$ 12,00</div><button onclick="addJuice()">Adicionar ao carrinho</button>
+</article></div>
+</section>
+<section id="porcoes">
+<h2 class="section-title">🍟 Porções</h2>
+<div class="grid" id="portionCards"></div>
+<p class="note">Adicionais para porções: bacon, queijo mussarela, queijo parmesão, queijo provolone, cheddar, catupiry ou cream cheese — R$ 3,00 cada.</p>
+</section>
+<section id="hotdog">
+<h2 class="section-title">🌭 Hot dog — segunda e quinta</h2>
+<div class="grid"><article class="card">
+<h3>Hot dog tradicional</h3><div class="desc">Pão, maionese, catchup, 2 vinas, tomate, cebola, milho, ervilha, queijo e batata palha.</div><div class="price">R$ 18,00</div>
+<div class="addons" id="hotExtras"></div><p class="note">Adicionais: R$ 3,00 cada. Disponível às segundas e quintas, conforme cardápio.</p><button onclick="addHotdog()">Adicionar ao carrinho</button>
+</article></div>
+</section>
+<section id="bebidas">
+<h2 class="section-title">🧃 Bebidas</h2>
+<div class="grid">
+<article class="card"><h3>Refrigerante</h3><div class="desc">Refrigerante.</div><div class="price">R$ 6,00</div><button onclick="addItem('Refrigerante',6)">Adicionar ao carrinho</button></article>
+<article class="card"><h3>Água</h3><div class="desc">Água.</div><div class="price">R$ 4,00</div><button onclick="addItem('Água',4)">Adicionar ao carrinho</button></article>
+</div>
+</section>
+<section id="carrinho">
+<h2 class="section-title">🛒 Seu carrinho</h2>
+<div id="cart"><p id="empty">Seu carrinho está vazio. Adicione produtos do cardápio!</p><div id="items"></div><div class="total" id="total">Total: R$ 0,00</div>
+<div class="checkout">
+<h3>Finalizar pedido pelo WhatsApp</h3>
+<div class="inline"><div class="field"><label for="cliente">Seu nome *</label><input id="cliente" placeholder="Nome" required></div><div class="field"><label for="telefone">Telefone</label><input id="telefone" placeholder="(41) 99999-9999"></div></div>
+<div class="field"><label for="entrega">Entrega ou retirada *</label><select id="entrega"><option value="Entrega">Entrega</option><option value="Retirada no local">Retirada no local</option></select></div>
+<div class="field"><label for="endereco">Endereço para entrega / referência</label><input id="endereco" placeholder="Rua, número, bairro e referência"></div>
+<div class="field"><label for="pagamento">Forma de pagamento *</label><select id="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div>
+<div class="field"><label for="observacao">Observações do pedido</label><textarea id="observacao" rows="3" placeholder="Alguma observação?"></textarea></div>
+<button style="width:100%;background:#20b85a;color:white;font-size:16px" onclick="checkout()">Enviar pedido pelo WhatsApp</button>
+<p class="note">O pedido será enviado para o WhatsApp da loja. A confirmação e a combinação da entrega serão feitas diretamente por lá.</p>
+</div></div>
+</section>
+</main>
+<footer>Casa do Açaí e Hamburgueria · Obrigado pela preferência! 💜</footer>
+<div class="cartbar"><strong id="barCount">0 itens · R$ 0,00</strong><button onclick="document.getElementById('carrinho').scrollIntoView()">Ver carrinho 🛒</button></div>
+<script>
+const WA='5541995224410';
+const acaiOptions=['Amendoim','Aveia','Banana','Bis','Bombom Ouro Branco','Bombom Sonho de Valsa','Chocolate branco ou preto','Confete','Danoninho','Farinha láctea','Flocos de arroz','Granola','Leite condensado','Leite em pó','Morango','Neston','Ovomaltine','Paçoca','Sorvete de creme','Sorvete de flocos','Space Ball','Sucrilhos','Suspiro','Nutella'];
+const burgerOptions=[['Bacon',3],['Calabresa',3],['Catupiry',3],['Cebola caramelizada',2],['Cheddar',3],['Cream cheese',3],['Hambúrguer extra',14],['Ovo',3],['Palmito',3],['Parmesão',3],['Picles',3],['Provolone',3],['Salada (alface e tomate)',2],['Salame',3],['Tomate seco',3]];
+const portionExtras=['Bacon','Queijo mussarela','Queijo parmesão','Queijo provolone','Cheddar','Catupiry','Cream cheese'];
+const hotOptions=['Bacon','Calabresa','Catupiry','Cheddar','Cream cheese','Frango','Parmesão','Provolone'];
+const portions=[['Batata frita (250g)',18],['Aipim (500g)',20],['Polenta (400g)',16]];
+let cart=[];
+function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function renderChecks(id,opts,priceFn,cls){document.getElementById(id).innerHTML=opts.map((o,i)=>{let name=Array.isArray(o)?o[0]:o;let p=priceFn(o);return `<label><input type="checkbox" class="${cls}" value="${name}" data-price="${p}"><span>${name} <b>+${money(p)}</b></span></label>`}).join('')}
+renderChecks('acaiM',acaiOptions,o=>o==='Nutella'?5:2,'acai-m');
+renderChecks('acaiG',acaiOptions,o=>o==='Nutella'?5:2,'acai-g');
+renderChecks('burgerExtras',burgerOptions,o=>o[1],'burger-extra');
+renderChecks('hotExtras',hotOptions,()=>3,'hot-extra');
+document.getElementById('portionCards').innerHTML=portions.map((p,i)=>`<article class="card"><h3>${p[0]}</h3><div class="desc">Porção conforme tamanho indicado no cardápio.</div><div class="price">${money(p[1])}</div><div class="addons">${portionExtras.map(x=>`<label><input type="checkbox" class="portion-${i}" value="${x}" data-price="3"><span>${x} <b>+R$ 3,00</b></span></label>`).join('')}</div><button onclick="addPortion(${i})">Adicionar ao carrinho</button></article>`).join('');
+function selected(cls){return [...document.querySelectorAll('.'+cls+':checked')].map(x=>({name:x.value,price:+x.dataset.price}))}
+function addItem(name,price,details=''){cart.push({name,price,details});renderCart()}
+function addAcai(name,base,id){let cls=id==='acaiM'?'acai-m':'acai-g',s=selected(cls);if(s.length>0 && s[0].name!=='Nutella')s[0].price=0;let extra=s.reduce((a,b)=>a+b.price,0);addItem(name,base+extra,s.length?'Adicionais: '+s.map(x=>x.name+(x.price?' ('+money(x.price)+')':' (1º incluso)')).join(', '):'Sem adicionais');document.querySelectorAll('.'+cls).forEach(x=>x.checked=false)}
+function addBurger(){let type=document.getElementById('tipoBurger').value,s=selected('burger-extra');addItem('Hambúrguer ('+type+')',20+s.reduce((a,b)=>a+b.price,0),s.length?'Complementos: '+s.map(x=>x.name).join(', '):'Sem complementos');document.querySelectorAll('.burger-extra').forEach(x=>x.checked=false)}
+function addJuice(){let base=document.getElementById('baseSuco').value,size=document.getElementById('tamSuco').value,flavor=document.getElementById('saborSuco').value;let price=base==='agua'?(size==='medio'?12:14):(size==='medio'?14:16);addItem(`Suco ${flavor} ${size} (${base==='agua'?'com água':'com leite'})`,price)}
+function addPortion(i){let s=selected('portion-'+i);addItem(portions[i][0],portions[i][1]+s.reduce((a,b)=>a+b.price,0),s.length?'Adicionais: '+s.map(x=>x.name).join(', '):'Sem adicionais');document.querySelectorAll('.portion-'+i).forEach(x=>x.checked=false)}
+function addHotdog(){let s=selected('hot-extra');addItem('Hot dog tradicional',18+s.reduce((a,b)=>a+b.price,0),s.length?'Adicionais: '+s.map(x=>x.name).join(', '):'Sem adicionais');document.querySelectorAll('.hot-extra').forEach(x=>x.checked=false)}
+function renderCart(){let list=document.getElementById('items'),empty=document.getElementById('empty');empty.style.display=cart.length?'none':'block';list.innerHTML=cart.map((x,i)=>`<div class="cart-item"><div><b>${x.name}</b><br><span class="note">${x.details||''}</span><br><b>${money(x.price)}</b></div><button onclick="removeItem(${i})">Remover</button></div>`).join('');let total=cart.reduce((a,b)=>a+b.price,0);document.getElementById('total').textContent='Total: '+money(total);document.getElementById('barCount').textContent=cart.length+' '+(cart.length===1?'item':'itens')+' · '+money(total)}
+function removeItem(i){cart.splice(i,1);renderCart()}
+document.getElementById('baseSuco').addEventListener('change',juicePrice);document.getElementById('tamSuco').addEventListener('change',juicePrice);
+function juicePrice(){let b=document.getElementById('baseSuco').value,s=document.getElementById('tamSuco').value;document.getElementById('precoSuco').textContent=money(b==='agua'?(s==='medio'?12:14):(s==='medio'?14:16))}
+function checkout(){if(!cart.length){alert('Adicione pelo menos um produto ao carrinho.');return}let name=document.getElementById('cliente').value.trim();if(!name){alert('Informe seu nome para continuar.');document.getElementById('cliente').focus();return}let delivery=document.getElementById('entrega').value,address=document.getElementById('endereco').value.trim();if(delivery==='Entrega'&&!address){alert('Informe o endereço para entrega.');document.getElementById('endereco').focus();return}let total=cart.reduce((a,b)=>a+b.price,0);let lines=cart.map((x,i)=>`${i+1}. ${x.name} — ${money(x.price)}${x.details?'\n   '+x.details:''}`).join('\n');let msg=`Olá! Gostaria de fazer um pedido.\n\n*Nome:* ${name}\n*Telefone:* ${document.getElementById('telefone').value||'Não informado'}\n*Tipo:* ${delivery}\n*Endereço:* ${address||'Retirada no local'}\n\n*Pedido:*\n${lines}\n\n*Total dos produtos: ${money(total)}*\n*Pagamento:* ${document.getElementById('pagamento').value}\n*Observações:* ${document.getElementById('observacao').value||'Nenhuma'}\n\nAguardo a confirmação. Obrigado(a)!`;window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')}
+renderCart();
+</script>
+</body></html>
